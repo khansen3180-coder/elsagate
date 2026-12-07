@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsagate: How Harmless Children's Content Became a Gateway for Grooming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--ink:#1b1f2a;--mute:#5a6070;--card:#fff;--line:#e3ddd2;--acc:#c2410c;--acc-soft:#fde9dc;--teal:#0f766e;--teal-soft:#d9f1ee;--navy:#1e2a44;--r:16px;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--ink:#ece8e1;--mute:#9aa1b2;--card:#1b2029;--line:#2b3240;--acc:#fb923c;--acc-soft:#3a2417;--teal:#2dd4bf;--teal-soft:#10322f;--navy:#0b0e14}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+a{color:var(--acc)}button{font:inherit;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;font-size:1.05rem}
+.brand span{color:var(--acc)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--mute);text-decoration:none;font-size:.86rem;font-weight:500;padding:7px 11px;border-radius:999px;white-space:nowrap}
+nav a:hover{background:var(--line);color:var(--ink)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#home">Elsa<span>gate</span> &middot; Project</a>
+  <nav id="nav" aria-label="Site"></nav>
+ </div>
+</header>
+
+<style>
+.page{display:none;padding-bottom:30px}.page.active{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.phead{padding:46px 0 26px}
+.kicker{display:inline-block;font-size:.76rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);background:var(--acc-soft);padding:4px 11px;border-radius:999px;margin-bottom:14px}
+.phead h1{font-size:clamp(2rem,5vw,3.1rem)}
+.lede{font-size:1.2rem;color:var(--mute);max-width:720px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.sec{margin:34px 0}
+.sec>h2{font-size:1.55rem}
+.cite{font-size:.82rem;color:var(--mute);white-space:nowrap}
+.takeaway{background:var(--navy);color:#f3efe8;border-radius:var(--r);padding:22px 26px;margin:34px 0}
+.takeaway h3{font-size:1rem;color:#fdba74;font-family:var(--sans);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6em}
+.takeaway ul{margin:0;padding-left:1.1em}.takeaway li{margin:.3em 0}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--mute)}
+.srcs a{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:4px 11px;border-radius:999px;text-decoration:none}
+.srcs a:hover{border-color:var(--acc);color:var(--acc)}
+.pager{display:flex;justify-content:space-between;gap:14px;margin:40px 0 10px;flex-wrap:wrap}
+.pager a{flex:1;min-width:220px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;transition:transform .15s,border-color .15s}
+.pager a:hover{transform:translateY(-2px);border-color:var(--acc)}
+.pager small{display:block;color:var(--mute);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.pager a.next{text-align:right}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 20px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:hover{opacity:.88}
+</style>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home">
+<style>
+.hero{padding:54px 0 30px;display:grid;grid-template-columns:1.25fr .9fr;gap:34px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.7rem);margin-bottom:.35em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.byline{color:var(--mute);font-size:.92rem;margin:18px 0 0}
+.cw{display:flex;gap:12px;align-items:flex-start;background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:12px;padding:12px 16px;font-size:.9rem;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 12px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat b{display:block;font:700 2.1rem/1 var(--serif);color:var(--acc)}
+.stat span{font-size:.86rem;color:var(--mute)}
+.abstract{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 32px;margin:26px 0}
+.abstract h2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:1.5rem}
+.abstract p{font-size:1.08rem;margin:0}
+.listen{font-size:.85rem;background:var(--teal-soft);color:var(--teal);border:0;border-radius:999px;padding:7px 15px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:16px;margin:16px 0 8px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 28px -14px rgba(0,0,0,.35)}
+.tile .n{font:700 .8rem var(--sans);color:var(--acc);letter-spacing:.1em}
+.tile h3{font-size:1.2rem;margin:.35em 0 .3em}
+.tile p{margin:0;font-size:.92rem;color:var(--mute);line-height:1.5}
+.tile svg{width:42px;height:42px;margin-bottom:6px;color:var(--teal)}
+.tile .go{display:block;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--acc)}
+</style>
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <span class="kicker">ENGL 2010 &middot; Research-Based Recommendation</span>
+    <h1>Elsagate: How Harmless Children's Content Turned Out to Be a <em>Gateway for Grooming</em></h1>
+    <p class="lede">An interactive look at how disturbing videos aimed at young children spread on YouTube, what they may do to kids, and what it will take to stop them.</p>
+    <p class="byline">By Kara Hansen &middot; Instructor: Nikki Christensen &middot; 15 November 2026</p>
+    <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
+     <a class="btn" href="#origins">Start the tour &rarr;</a>
+     <a class="btn ghost" href="#solutions">Jump to recommendations</a>
+    </div>
+   </div>
+   <svg viewBox="0 0 360 300" role="img" aria-label="Illustration of a tablet showing a play button with a warning sign beside it" style="width:100%;height:auto">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs>
+    <rect x="40" y="30" width="250" height="200" rx="22" fill="#1e2a44"/>
+    <rect x="54" y="44" width="222" height="172" rx="12" fill="url(#g1)"/>
+    <circle cx="165" cy="130" r="40" fill="#fff" opacity=".95"/><path d="M152 108 L190 130 L152 152Z" fill="#c2410c"/>
+    <rect x="62" y="196" width="150" height="6" rx="3" fill="#fff" opacity=".5"/><rect x="62" y="196" width="52" height="6" rx="3" fill="#fff"/>
+    <g transform="translate(236 176)"><path d="M50 6 L96 88 H4Z" fill="#fde047" stroke="#1e2a44" stroke-width="6" stroke-linejoin="round"/><rect x="46" y="34" width="8" height="30" rx="4" fill="#1e2a44"/><circle cx="50" cy="75" r="5" fill="#1e2a44"/></g>
+    <circle cx="70" cy="260" r="6" fill="#0f766e"/><circle cx="92" cy="260" r="6" fill="#0f766e" opacity=".5"/><circle cx="114" cy="260" r="6" fill="#0f766e" opacity=".25"/>
+   </svg>
+  </div>
+
+  <div class="cw" role="note"><span aria-hidden="true">&#9888;</span><span><b>Content note:</b> this project discusses child exploitation and disturbing online content at a high level. It contains no disturbing images or videos. Illustrations are abstract, and help resources are on the <a href="#conclusion">conclusion page</a>.</span></div>
+
+  <div class="stats" style="margin-top:28px">
+   <div class="stat"><b data-count="87" data-suffix="%">0</b><span>rise in children on YouTube in 2014 alone (WIRED)</span></div>
+   <div class="stat"><b data-count="30000" data-suffix="">0</b><span>hours of video uploaded every hour (The McDonald College)</span></div>
+   <div class="stat"><b>2&ndash;6</b><span>the "critical age range of development" and Elsagate's target audience (Moore)</span></div>
+   <div class="stat"><b data-count="2017" data-suffix="">0</b><span>the year the genre was named &mdash; and the "Adpocalypse" hit</span></div>
+  </div>
+
+  <div class="abstract">
+   <h2>Overview <button class="listen" id="listenBtn" type="button">&#9654; Listen to the abstract</button></h2>
+   <p id="abstractText">The genre of content that has been coined as "Elsagate" is made up of disturbing videos meant for children. These videos will contain very adult themes such as gore, fetishes, and intimacy. Now that the children who watched these videos have grown up, we are seeing the effects of exposure. Research has shown that viewing this content at a young age can lead to depression, anxiety, hypersexual tendencies, desensitization to violence, and even can make the children more susceptible to being groomed. This horrible trend born on YouTube is much more widespread than one may think, and yet little has been done to prevent this internet epidemic. While legal action has been taken, there is still a lot of work to do. Heavier moderation and a reduced reliance on artificial intelligence based video reviewing could greatly decrease the amount of disturbing content that can be found on apps meant for children.</p>
+   <p id="listenMsg" class="cite" style="margin-top:10px;display:none"></p>
+  </div>
+
+  <div class="sec">
+   <h2>Explore the main talking points</h2>
+   <p style="color:var(--mute);margin-top:-6px">Each page has its own visuals and interactive pieces. Go in order, or jump anywhere.</p>
+   <div class="tiles" id="tiles"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ ORIGINS ============ -->
+<section class="page" id="p-origins">
+<style>
+.tl{position:relative;margin:10px 0 0}
+.tl-track{display:flex;gap:0;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory}
+.tl-dot{flex:0 0 150px;scroll-snap-align:center;background:none;border:0;padding:0;text-align:center;position:relative;color:var(--mute);min-width:0}
+.tl-dot::before{content:"";position:absolute;top:19px;left:0;right:0;height:3px;background:var(--line)}
+.tl-dot:first-child::before{left:50%}.tl-dot:last-child::before{right:50%}
+.tl-dot i{position:relative;display:block;width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--line);margin:11px auto 10px;transition:.2s}
+.tl-dot b{display:block;font:700 1.15rem var(--serif);color:var(--ink)}
+.tl-dot small{font-size:.76rem}
+.tl-dot[aria-selected=true] i{background:var(--acc);border-color:var(--acc);transform:scale(1.35)}
+.tl-dot[aria-selected=true] b{color:var(--acc)}
+.tl-panel{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:var(--r);padding:24px 28px;min-height:170px}
+.tl-panel h3{font-size:1.35rem}.tl-panel p{margin:.3em 0}
+.bars{display:flex;align-items:flex-end;gap:26px;height:170px;margin:14px 0 6px}
+.bar{flex:1;border-radius:10px 10px 0 0;background:var(--line);position:relative;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bar.hi{background:linear-gradient(var(--acc),#9a3412)}
+.bar span{position:absolute;top:-26px;left:0;right:0;text-align:center;font-weight:700;font-size:.9rem}
+.barl{display:flex;gap:26px}.barl div{flex:1;text-align:center;font-size:.82rem;color:var(--mute)}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Talking point 1 of 7</span><h1>From "digital wild west" to YouTube Kids</h1>
+   <p class="lede">How a site where anyone could upload anything turned children into the most valuable audience on the platform.</p></header>
+
+  <div class="sec" style="margin-top:0">
+   <h2>Interactive timeline</h2>
+   <p style="color:var(--mute);margin-top:-4px">Tap any year to read what happened.</p>
+   <div class="tl"><div class="tl-track" id="tlTrack" role="tablist" aria-label="Timeline"></div></div>
+   <div class="tl-panel" id="tlPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+
+  <div class="grid2 sec">
+   <div class="card">
+    <h3>Why kids became "an easy way to generate revenue"</h3>
+    <p>Creators were paid according to how many views they amassed, so they were incentivized to post more and more attention-grabbing videos. Children turned out to be an ideal audience: they <span class="cite">"tend to view advertisements in their complete runtime, never complain about content quality, and patronize content for multiple hours a day" (Southwest Shadow)</span>.</p>
+   </div>
+   <div class="card">
+    <h3>Kids on YouTube, 2014</h3>
+    <p style="margin:0 0 4px;color:var(--mute);font-size:.9rem">Illustrative bar: the number of children on the platform rose <b>87 percent</b> in 2014 alone (WIRED). Starting level set to 100 for comparison.</p>
+    <div class="bars" id="bars"><div class="bar" data-h="53" style="height:0"><span>100</span></div><div class="bar hi" data-h="100" style="height:0"><span>187</span></div></div>
+    <div class="barl"><div>Start of 2014</div><div>End of 2014</div></div>
+   </div>
+  </div>
+
+  <div class="card sec">
+   <h3>Where did the name come from?</h3>
+   <p style="margin:0">Around 2017 this genre began to be called <b>"Elsagate."</b> The suffix comes from Nixon's Watergate scandal: ever since, internet users tend to add "gate" to mysterious or disturbing phenomena. Early titles paired beloved characters with shocking scenarios and some collected hundreds of thousands, even millions, of views (Breakey).</p>
+  </div>
+
+  <div class="takeaway"><h3>Key takeaways</h3><ul>
+   <li>Pay-per-view incentives rewarded shock and volume.</li>
+   <li>YouTube Kids (2015) was meant to be safer, but bad actors found loopholes in the guidelines.</li>
+   <li>By the time parents noticed, algorithms were already saturated with these thumbnails.</li></ul></div>
+  <div class="srcs">Source trail: <a href="https://www.wired.com/2015/02/youtube-kids/" target="_blank" rel="noopener">WIRED</a><a href="https://memeburn.com/2017/12/youtube-elsagate-adpocalypse/" target="_blank" rel="noopener">Breakey</a><a href="https://southwestshadow.com/opinion/the-history-and-remergence-of-elsagate/" target="_blank" rel="noopener">Southwest Shadow</a></div>
+  <div class="pager" data-pager="origins"></div>
+ </div>
+</section>
+
+<!-- ============ ANATOMY ============ -->
+<section class="page" id="p-anatomy">
+<style>
+.mock{position:relative;max-width:640px;margin:0 auto}
+.mock svg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.hot{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-weight:700;box-shadow:0 0 0 0 rgba(194,65,12,.6);animation:pulse 2s infinite}
+.hot[aria-pressed=true]{background:var(--teal);animation:none;transform:scale(1.15)}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(194,65,12,0)}100%{box-shadow:0 0 0 0 rgba(194,65,12,0)}}
+.hotinfo{max-width:640px;margin:16px auto 0;min-height:130px}
+.hotinfo h3{font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--acc-soft);color:var(--acc);padding:5px 13px;border-radius:999px;font-size:.88rem;font-weight:600}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Talking point 2 of 7</span><h1>Anatomy of a bait video</h1>
+   <p class="lede">The problem is obvious from the very beginning: scroll through the app and the thumbnails are off-putting and overstimulating. Here is how they work, using a stand-in, not a real video.</p></header>
+
+  <div class="sec" style="margin-top:0">
+   <div class="mock" id="mock">
+    <svg viewBox="0 0 480 300" role="img" aria-label="A mock video thumbnail with a generic cartoon character, a warning badge, a censored area, a progress bar, and an up-next strip">
+     <defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#1e2a44"/><rect width="5" height="10" fill="#2b3a5c"/></pattern></defs>
+     <rect width="480" height="220" fill="url(#bg2)"/>
+     <circle cx="110" cy="120" r="52" fill="#fde68a" stroke="#1e2a44" stroke-width="4"/>
+     <circle cx="92" cy="110" r="9" fill="#fff" stroke="#1e2a44" stroke-width="3"/><circle cx="128" cy="110" r="9" fill="#fff" stroke="#1e2a44" stroke-width="3"/>
+     <circle cx="94" cy="112" r="3.5" fill="#1e2a44"/><circle cx="126" cy="112" r="3.5" fill="#1e2a44"/>
+     <path d="M92 140 Q110 154 128 140" stroke="#1e2a44" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <text x="110" y="196" text-anchor="middle" font-size="11" fill="#1e2a44" font-family="Inter,sans-serif" font-weight="600">generic stand-in character</text>
+     <rect x="215" y="40" width="230" height="130" rx="12" fill="url(#hatch)"/>
+     <text x="330" y="100" text-anchor="middle" font-size="15" fill="#fff" font-family="Inter,sans-serif" font-weight="700">CONTENT WITHHELD</text>
+     <text x="330" y="120" text-anchor="middle" font-size="11" fill="#cbd5e1" font-family="Inter,sans-serif">not shown in this project</text>
+     <circle cx="432" cy="38" r="22" fill="#dc2626" stroke="#fff" stroke-width="3"/><text x="432" y="47" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Inter,sans-serif">!</text>
+     <rect y="220" width="480" height="16" fill="#e5e7eb"/><rect y="220" width="170" height="16" fill="#16a34a"/><rect x="170" y="220" width="310" height="16" fill="#ef4444" opacity=".85"/>
+     <text x="8" y="232" font-size="10" fill="#fff" font-family="Inter,sans-serif" font-weight="600">starts normal</text><text x="178" y="232" font-size="10" fill="#fff" font-family="Inter,sans-serif" font-weight="600">turns disturbing</text>
+     <rect y="236" width="480" height="64" fill="#111827"/><text x="10" y="254" font-size="11" fill="#9ca3af" font-family="Inter,sans-serif">Up next</text>
+     <rect x="10" y="260" width="70" height="32" rx="5" fill="#374151"/><rect x="90" y="260" width="70" height="32" rx="5" fill="#374151"/><rect x="170" y="260" width="70" height="32" rx="5" fill="#374151"/><rect x="250" y="260" width="70" height="32" rx="5" fill="#374151"/><rect x="330" y="260" width="70" height="32" rx="5" fill="#374151"/>
+    </svg>
+    <button class="hot" style="left:23%;top:40%" data-i="0" aria-pressed="false" aria-label="Hotspot 1">1</button>
+    <button class="hot" style="left:68%;top:27%" data-i="1" aria-pressed="false" aria-label="Hotspot 2">2</button>
+    <button class="hot" style="left:92%;top:13%" data-i="2" aria-pressed="false" aria-label="Hotspot 3">3</button>
+    <button class="hot" style="left:60%;top:77%" data-i="3" aria-pressed="false" aria-label="Hotspot 4">4</button>
+    <button class="hot" style="left:50%;top:92%" data-i="4" aria-pressed="false" aria-label="Hotspot 5">5</button>
+   </div>
+   <div class="card hotinfo" id="hotinfo" aria-live="polite"></div>
+  </div>
+
+  <div class="grid2 sec">
+   <div class="card"><h3>Common themes</h3>
+    <p>A large majority of the genre showed popular figures in suggestive or even explicit behavior. Videos often revolved around these topics while keeping a sexual undertone:</p>
+    <div class="chips"><span class="chip">Pregnancy</span><span class="chip">Feet</span><span class="chip">Poop &amp; farts</span><span class="chip">Blood &amp; violence</span><span class="chip">Criminal activity</span></div></div>
+   <div class="card"><h3>Why the characters matter</h3>
+    <p style="margin:0">Elsa, Spider-Man, Peppa Pig, Minions, superheroes: a favorite character plus an intriguing thumbnail leads a child to press play. Characters spoke in grunts and gestures or not at all, which removed any language barrier so the videos could be understood by children worldwide.</p></div>
+  </div>
+
+  <div class="takeaway"><h3>Key takeaways</h3><ul>
+   <li>Familiar characters create trust; shocking thumbnails create curiosity.</li>
+   <li>Many videos start completely normal, so a quick glance can't catch them.</li>
+   <li>Wordless videos spread across languages and borders.</li></ul></div>
+  <div class="srcs">Source trail: <a href="https://nchschant.com/23942/long-range-investigative-journalism/elsagates-generation/" target="_blank" rel="noopener">Moore</a><a href="https://en.wikipedia.org/wiki/Elsagate" target="_blank" rel="noopener">Wikipedia</a><a href="https://www.stuff.co.nz/culture/350619387/elsagate-the-disturbing-youtube-trend-that-might-be-terrifying-your-children" target="_blank" rel="noopener">Satherley</a></div>
+  <div class="pager" data-pager="anatomy"></div>
+ </div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section class="page" id="p-impact">
+<style>
+.age{position:relative;margin:30px 6px 40px;height:54px}
+.age-line{position:absolute;top:22px;left:0;right:0;height:8px;background:var(--line);border-radius:6px}
+.age-win{position:absolute;top:14px;height:24px;left:11.1%;width:22.2%;background:var(--acc);border-radius:8px;transform-origin:left;animation:grow 1.1s ease both}
+@keyframes grow{from{transform:scaleX(0)}}
+.age-t{position:absolute;top:40px;font-size:.78rem;color:var(--mute);transform:translateX(-50%)}
+.age-lab{position:absolute;top:-8px;left:11.1%;font-size:.85rem;font-weight:600;color:var(--acc)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.flip{perspective:900px;background:none;border:0;padding:0;height:210px;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:20px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.front{background:var(--card)}.front h3{font-size:1.25rem;margin:0}.front small{color:var(--acc);font-weight:600}
+.back{background:var(--navy);color:#f3efe8;transform:rotateY(180deg);font-size:.92rem;line-height:1.5;justify-content:center}
+.back em{color:#fdba74;font-style:normal;font-size:.8rem}
+.ico{width:34px;height:34px;color:var(--teal)}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Talking point 3 of 7</span><h1>What it does to a developing mind</h1>
+   <p class="lede">Now that the children who watched these videos have grown up, the effects of exposure are showing.</p></header>
+
+  <div class="card sec" style="margin-top:0">
+   <h2 style="font-size:1.4rem">Bad timing: the window that matters most</h2>
+   <p style="margin:0">Research shows that <span class="cite">"the critical age range of development occurs between two to six years old" (Moore)</span>. That is exactly the target audience for Elsagate content.</p>
+   <div class="age" aria-label="Age axis from 0 to 18 with ages 2 to 6 highlighted">
+    <div class="age-line"></div><div class="age-win"></div><div class="age-lab">Ages 2&ndash;6</div>
+    <span class="age-t" style="left:0">0</span><span class="age-t" style="left:11.1%">2</span><span class="age-t" style="left:33.3%">6</span><span class="age-t" style="left:66.6%">12</span><span class="age-t" style="left:100%">18</span>
+   </div>
+  </div>
+
+  <div class="sec"><h2>Six ways exposure can show up</h2>
+   <p style="color:var(--mute);margin-top:-4px">Tap a card to flip it.</p>
+   <div class="flips" id="flips"></div>
+  </div>
+
+  <div class="card sec">
+   <h3>A hidden harm: shame</h3>
+   <p style="margin:0">Those who grew up watching these videos say they <span class="cite">"injected fetishes" into their minds (Breedlove)</span>. Those affected can feel isolated and abnormal for something that isn't their fault, which is why the recommendations include judgment-free conversations with older kids and teens.</p>
+  </div>
+
+  <div class="takeaway"><h3>Key takeaways</h3><ul>
+   <li>Exposure came during the most formative years of development.</li>
+   <li>The harms listed here are those reported in the essay's research: anxiety, desensitization, distorted views of violence and sex, and grooming risk.</li>
+   <li>Young people affected deserve understanding, not blame.</li></ul></div>
+  <div class="srcs">Source trail: <a href="https://acpeds.org/the-impact-of-pornography-on-children/" target="_blank" rel="noopener">American College of Pediatricians</a><a href="https://nchschant.com/23942/long-range-investigative-journalism/elsagates-generation/" target="_blank" rel="noopener">Moore</a><a href="https://www.stuff.co.nz/culture/350619387/elsagate-the-disturbing-youtube-trend-that-might-be-terrifying-your-children" target="_blank" rel="noopener">Satherley</a></div>
+  <div class="pager" data-pager="impact"></div>
+ </div>
+</section>
+
+<!-- ============ MODERATION ============ -->
+<section class="page" id="p-moderation">
+<style>
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.field{margin:14px 0}
+.field label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.field output{color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
+.big{font:700 clamp(2.4rem,7vw,3.6rem)/1 var(--serif);color:var(--acc);margin:6px 0}
+.meter{height:26px;border-radius:13px;overflow:hidden;background:#ef4444;display:flex;margin:8px 0 6px}
+.meter div{background:#16a34a;transition:width .3s}
+.note{font-size:.84rem;color:var(--mute)}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Talking point 4 of 7</span><h1>A website too big for its own good</h1>
+   <p class="lede">Why does this content persist even though it is a known issue? It comes down to scale.</p></header>
+
+  <div class="card sec" style="margin-top:0">
+   <h2 style="font-size:1.4rem">The numbers don't work for human reviewers</h2>
+   <p>In every hour that passes, <span class="cite">"over 30,000 hours of video are uploaded to the platform" (The McDonald College)</span>. Try the math yourself.</p>
+   <div class="calc">
+    <div>
+     <div class="field"><label for="shift">Length of a moderator's shift <output id="shiftO">8 hours</output></label><input id="shift" type="range" min="4" max="12" value="8"></div>
+     <div class="field"><label for="pct">Share of each video a reviewer actually watches <output id="pctO">100%</output></label><input id="pct" type="range" min="1" max="100" value="100"></div>
+     <p class="note">Illustrative math based on the essay's 30,000-hours figure at normal playback speed. It is not a YouTube staffing statistic.</p>
+    </div>
+    <div>
+     <div class="note">Reviewers needed per day to cover every upload</div>
+     <div class="big" id="need">90,000</div>
+     <div class="meter" aria-hidden="true"><div id="seen" style="width:100%"></div></div>
+     <div class="note" id="seenTxt">Whole videos watched: nothing slips by unseen.</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="grid2 sec">
+   <div class="card"><h3>The shortcut: AI review</h3>
+    <p style="margin:0">YouTube briefly tried artificial intelligence to regulate the site, but the technology is unreliable and is not a viable solution. It can't reliably spot creators who hide violent or sexual themes behind brightly colored cartoon characters.</p></div>
+   <div class="card"><h3>Why a glance isn't enough</h3>
+    <p style="margin:0">Many of these videos start out completely normal and only later devolve into something horrifying (Satherley). Drag the second slider down to see how much a thumbnail-or-first-seconds check would miss. This is the argument for human reviewers who watch the entire video.</p></div>
+  </div>
+
+  <div class="takeaway"><h3>Key takeaways</h3><ul>
+   <li>Scale makes full human review feel impossible, which pushed platforms toward automation.</li>
+   <li>Automation misses disguised content, so heavier moderation with less AI reliance is the essay's core fix.</li></ul></div>
+  <div class="srcs">Source trail: <a href="https://www.mcdonald.nsw.edu.au/news-and-events/news/2023/elsagate-the-disturbing-phenomenon-targeting-children-on-youtube/" target="_blank" rel="noopener">The McDonald College</a><a href="https://www.stuff.co.nz/culture/350619387/elsagate-the-disturbing-youtube-trend-that-might-be-terrifying-your-children" target="_blank" rel="noopener">Satherley</a></div>
+  <div class="pager" data-pager="moderation"></div>
+ </div>
+</section>
+
+<!-- ============ MONEY ============ -->
+<section class="page" id="p-money">
+<style>
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch;margin:18px 0 8px}
+@media(max-width:820px){.loop{grid-template-columns:1fr 1fr}}
+.node{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;transition:.3s}
+.node b{display:block;font-family:var(--serif);font-size:1.05rem}
+.node span{font-size:.82rem;color:var(--mute)}
+.node::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--acc);z-index:2}
+.node:last-child::after{content:"\21BA";right:-6px;top:-14px;transform:none}
+@media(max-width:820px){.node::after{display:none}}
+.loop.off .n3{border-style:dashed;border-color:#dc2626;opacity:.55}
+.loop.off .n3 b{text-decoration:line-through}
+.loop.off .n4,.loop.off .n2{opacity:.5}
+.loop.off .node::after{color:var(--line)}
+.sw{display:inline-flex;background:var(--line);border-radius:999px;padding:4px}
+.sw button{border:0;background:none;padding:8px 18px;border-radius:999px;font-weight:600;color:var(--mute)}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.pc{grid-template-columns:1fr}}
+.pc .good{border-left:6px solid var(--teal)}.pc .bad{border-left:6px solid var(--acc)}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Talking point 5 of 7</span><h1>Why does it exist? Money and the 2017 "Adpocalypse"</h1>
+   <p class="lede">Where there is money to be made, there will always be those who exploit the system. One of the essay's two simple answers is money.</p></header>
+
+  <div class="card sec" style="margin-top:0">
+   <h2 style="font-size:1.4rem">The incentive loop</h2>
+   <p>Kids are a lucrative audience because of how much time they spend online. Flip the switch to see what advertisers' 2017 crackdown changed.</p>
+   <div class="sw" role="group" aria-label="Adpocalypse switch"><button id="swBefore" aria-pressed="true" type="button">Before</button><button id="swAfter" aria-pressed="false" type="button">After the Adpocalypse</button></div>
+   <div class="loop" id="loop">
+    <div class="node n1"><b>Shock video</b><span>favorite character + weird thumbnail</span></div>
+    <div class="node n2"><b>Kids watch</b><span>full ads, hours a day</span></div>
+    <div class="node n3"><b>Ad money</b><span id="n3s">flows to the channel</span></div>
+    <div class="node n4"><b>Copycats</b><span id="n4s">more channels join in</span></div>
+   </div>
+   <p id="loopTxt" style="margin:14px 0 0;font-weight:500">Views become revenue, and revenue pays for more of the same.</p>
+  </div>
+
+  <div class="sec"><h2>What happened in 2017</h2>
+   <p>The "Adpocalypse" occurred at the peak of the Elsagate craze. Many advertisers did not want their products shown beside Peppa Pig getting her teeth ripped out, or Elsa giving birth to insects. They cracked down, and YouTube finally started removing ads, and therefore monetization, from channels under the Elsagate umbrella.</p>
+   <div class="pc">
+    <div class="card good"><h3>What it achieved</h3><p style="margin:0">A massive improvement: pressure on the money, not just the content, forced real change.</p></div>
+    <div class="card bad"><h3>What it cost</h3><p style="margin:0">Many innocent content creators were caught in the crossfire and lost their livelihood because of others' actions. It can sometimes feel like there is no good solution.</p></div>
+   </div>
+  </div>
+
+  <div class="takeaway"><h3>Key takeaways</h3><ul>
+   <li>Follow the money: ad revenue kept the genre profitable.</li>
+   <li>Demonetization worked, but blunt rules hurt legitimate creators too.</li>
+   <li>That is why the recommendations pair payout rules with human review.</li></ul></div>
+  <div class="srcs">Source trail: <a href="https://memeburn.com/2017/12/youtube-elsagate-adpocalypse/" target="_blank" rel="noopener">Breakey</a><a href="https://southwestshadow.com/opinion/the-history-and-remergence-of-elsagate/" target="_blank" rel="noopener">Southwest Shadow</a></div>
+  <div class="pager" data-pager="money"></div>
+ </div>
+</section>
+
+<!-- ============ PREDATORS ============ -->
+<section class="page" id="p-predators">
+<style>
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:820px){.pipe{grid-template-columns:1fr 1fr}}
+.step{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;transition:.3s;color:var(--ink)}
+.step small{color:var(--acc);font-weight:700;letter-spacing:.08em}
+.step b{display:block;font-family:var(--serif);font-size:1.05rem;margin-top:2px}
+.step[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
+.pipe.cut .step.after{opacity:.35;filter:grayscale(1);border-style:dashed}
+.pipe.cut .step.brk::after{content:"\2715  blocked";position:absolute;left:12px;bottom:10px;font-size:.78rem;font-weight:700;color:var(--teal)}
+.stepInfo{min-height:120px;border-left:6px solid var(--acc)}
+.shield{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.help{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 40%,transparent);border-radius:var(--r);padding:20px 24px}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Talking point 6 of 7</span><h1>The deeper danger: predation</h1>
+   <p class="lede">The essay's second simple answer is "money and pedophilia." Predation is much more subtle than profit.</p></header>
+
+  <div class="card sec" style="margin-top:0">
+   <h2 style="font-size:1.4rem">How the pipeline works</h2>
+   <p>Introducing children to sexual content at such a young age makes them the perfect targets for grooming (ACOP): if sexual behavior is normalized in their young minds, it is much easier for an adult with malicious intent to coerce them. Tap each stage, then test the fix.</p>
+   <div class="pipe" id="pipe"></div>
+   <div class="card stepInfo" id="stepInfo" aria-live="polite"></div>
+   <div class="shield" style="margin-top:16px">
+    <button class="btn" id="cutBtn" type="button" aria-pressed="false">Turn off comments, live chat &amp; DMs on kids' videos</button>
+    <span class="note" id="cutTxt">See the "Comments &amp; chat" recommendation on the solutions page.</span>
+   </div>
+  </div>
+
+  <div class="sec">
+   <h2>Why children are especially exposed</h2>
+   <p>Children tend to mimic what they see, including posting their own videos. They may film harmless clips of themselves playing with action figures or dolls, or recreating what they watched, not knowing they have become a target. Comment sections can fill with requests for face reveals and dances, with attempts to lead the child to a messaging platform off-site, and with strange strings of characters that act as a signal to other predators (Moore). That moves the problem into the territory of actual sexual predation on minors.</p>
+  </div>
+
+  <div class="help"><b>For parents and caregivers:</b> if you see this happening to a child, you can report it to the National Center for Missing &amp; Exploited Children's CyberTipline at <a href="https://report.cybertip.org" target="_blank" rel="noopener">report.cybertip.org</a> or 1-800-843-5678. In an emergency, call your local emergency number.</div>
+
+  <div class="takeaway"><h3>Key takeaways</h3><ul>
+   <li>Early exposure can make grooming easier; open comment sections give predators access.</li>
+   <li>Cutting off comments and messaging removes "a massive gateway for grooming."</li></ul></div>
+  <div class="srcs">Source trail: <a href="https://acpeds.org/the-impact-of-pornography-on-children/" target="_blank" rel="noopener">American College of Pediatricians</a><a href="https://nchschant.com/23942/long-range-investigative-journalism/elsagates-generation/" target="_blank" rel="noopener">Moore</a><a href="https://childhub.org/en/child-protection-news/elsagate-situation-what-it-and-how-it-escalates-today" target="_blank" rel="noopener">Vajda (ChildHub)</a></div>
+  <div class="pager" data-pager="predators"></div>
+ </div>
+</section>
+
+<!-- ============ SOLUTIONS ============ -->
+<section class="page" id="p-solutions">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.rec h3{font-size:1.5rem}
+.rec ul{padding-left:1.2em}.rec li{margin:.45em 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.vs>div{border-radius:12px;padding:16px 18px;font-size:.95rem}
+.vs .push{background:var(--acc-soft)}.vs .why{background:var(--teal-soft)}
+.vs b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:4px}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Talking point 7 of 7 &middot; Recommendations</span><h1>A combined effort</h1>
+   <p class="lede">Fixing an epidemic this big won't happen overnight, and no single group can solve it alone. Choose a group to see what the essay recommends, the expected pushback, and why it's worth it.</p></header>
+
+  <div class="sec" style="margin-top:0">
+   <div class="tabs" id="tabs" role="tablist" aria-label="Who acts"></div>
+   <div class="card rec" id="recPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+
+  <div class="card sec" style="text-align:center">
+   <h3>The recipe in one line</h3>
+   <p style="margin:0;font-size:1.1rem">Human moderators &nbsp;+&nbsp; shut-down predator spaces &nbsp;+&nbsp; involved parents &nbsp;+&nbsp; laws with real consequences</p>
+  </div>
+
+  <div class="takeaway"><h3>Key takeaways</h3><ul>
+   <li>The root causes are broken algorithms, easy ad money, and weak moderation, so the fix has to target all three.</li>
+   <li>Each recommendation faces pushback; the essay argues that child safety outweighs each objection.</li></ul></div>
+  <div class="pager" data-pager="solutions"></div>
+ </div>
+</section>
+
+<!-- ============ CONCLUSION ============ -->
+<section class="page" id="p-conclusion">
+<style>
+.imp h3{font-size:1.15rem}.imp p{margin:0;font-size:.95rem}
+.quote{font:500 clamp(1.3rem,3vw,1.8rem)/1.35 var(--serif);background:var(--navy);color:#f3efe8;border-radius:var(--r);padding:34px 36px;margin:30px 0}
+.quote small{display:block;margin-top:14px;font:400 .85rem var(--sans);color:#fdba74}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">Implications &amp; Conclusion</span><h1>Children are not collateral damage</h1>
+   <p class="lede">What started in YouTube's early "digital wild west" days grew into a serious threat to a generation's mental health and safety.</p></header>
+
+  <div class="card sec" style="margin-top:0">
+   <p style="margin:0">Elsagate is far more than weird cartoons. It is a thought-out pipeline driven by ad money and predation that leaves young kids vulnerable to anxiety, desensitization, and grooming. While the damage already done to millions of young viewers cannot be completely reversed, strict corporate accountability, smart laws, and hands-on parenting give us a real shot at fixing this broken system.</p>
+  </div>
+
+  <div class="sec"><h2>What it means for each group</h2>
+   <div class="grid3 imp">
+    <div class="card"><h3>Tech companies &amp; developers</h3><p>Shift back to human moderation and shut down comment sections, prioritizing child safety over easy profits.</p></div>
+    <div class="card"><h3>Parents &amp; teachers</h3><p>Replace unrestricted screen time with active guidance and open, shame-free conversations.</p></div>
+    <div class="card"><h3>Researchers &amp; lawmakers</h3><p>Track the long-term psychological effects on kids who grew up on this content, and keep studying how changing algorithms target young brains so policy doesn't fall behind.</p></div>
+   </div>
+  </div>
+
+  <div class="quote">As digital platforms continue to evolve, are we willing to sacrifice our kids' well-being for the sake of convenience and profit, or will we finally demand an internet that puts children first?<small>Closing question from the essay</small></div>
+
+  <div class="help" style="background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px">
+   <h3 style="font-size:1.15rem">Resources</h3>
+   <ul style="margin:0;padding-left:1.2em">
+    <li>Report suspected online exploitation of a child: <a href="https://report.cybertip.org" target="_blank" rel="noopener">NCMEC CyberTipline</a> (1-800-843-5678).</li>
+    <li>Talk with the young people in your life without judgment. What they saw is not their fault.</li>
+    <li>If you're struggling with what you watched growing up, a counselor or doctor can help.</li>
+   </ul>
+  </div>
+
+  <div class="pager" data-pager="conclusion"></div>
+ </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="page" id="p-sources">
+<style>
+.src{padding:18px 22px;margin:12px 0}
+.src p{margin:0;padding-left:1.6em;text-indent:-1.6em;font-size:.95rem}
+.src .used{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;padding-left:0}
+.src .used a{font-size:.76rem;background:var(--acc-soft);color:var(--acc);padding:2px 10px;border-radius:999px;text-decoration:none;font-weight:600}
+</style>
+ <div class="wrap">
+  <header class="phead"><span class="kicker">References</span><h1>Works Cited</h1>
+   <p class="lede">All links open the original source in a new tab. Tags show which page of this project draws on each one.</p></header>
+  <div id="srcList"></div>
+  <div class="pager" data-pager="sources"></div>
+ </div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;color:var(--mute);font-size:.88rem}
+</style>
+<footer><div class="wrap">Kara Hansen &middot; ENGL 2010 &middot; Instructor: Nikki Christensen &middot; 15 November 2026</div></footer>
+
+<script>
+const PAGES=[
+ {id:'home',nav:'Overview',title:'Overview'},
+ {id:'origins',nav:'1 Origins',title:'From "digital wild west" to YouTube Kids',n:'01',d:'How pay-per-view and a kids-only app set the stage.',ic:'<path d="M12 2v20M2 12h20" />'},
+ {id:'anatomy',nav:'2 Anatomy',title:'Anatomy of a bait video',n:'02',d:'Why favorite characters and shocking thumbnails work.',ic:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>'},
+ {id:'impact',nav:'3 Impact',title:'What it does to a developing mind',n:'03',d:'Effects on kids at their most formative ages.',ic:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'},
+ {id:'moderation',nav:'4 Moderation',title:'A website too big for its own good',n:'04',d:'Why 30,000 hours of video an hour is so hard to police.',ic:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>'},
+ {id:'money',nav:'5 Money',title:'Money and the Adpocalypse',n:'05',d:'Ad revenue, 2017 advertiser backlash, and collateral damage.',ic:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10c0-2 6-2 6 0s-6 2-6 4 6 2 6 0"/>'},
+ {id:'predators',nav:'6 Predation',title:'The deeper danger: predation',n:'06',d:'How exposure and open comments feed grooming.',ic:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'},
+ {id:'solutions',nav:'7 Solutions',title:'A combined effort',n:'07',d:'Recommendations for platforms, parents, and lawmakers.',ic:'<path d="M5 12l5 5L20 7"/>'},
+ {id:'conclusion',nav:'Conclusion',title:'Children are not collateral damage',n:'END',d:'Implications for everyone involved.',ic:'<path d="M4 4h16v12H8l-4 4z"/>'},
+ {id:'sources',nav:'Sources',title:'Works Cited',n:'',d:''}
+];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>s;
+
+/* nav + tiles + pagers */
+$('#nav').innerHTML=PAGES.map(p=>`<a href="#${p.id}" data-id="${p.id}">${p.nav}</a>`).join('');
+$('#tiles').innerHTML=PAGES.filter(p=>p.n).map(p=>`<a class="tile" href="#${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.ic}</svg><div class="n">${p.n==='END'?'WRAP-UP':'TALKING POINT '+p.n}</div><h3>${p.title}</h3><p>${p.d}</p><span class="go">Open page &rarr;</span></a>`).join('');
+$$('.pager').forEach(el=>{
+ const i=PAGES.findIndex(p=>p.id===el.dataset.pager),pv=PAGES[i-1],nx=PAGES[i+1];
+ el.innerHTML=(pv?`<a href="#${pv.id}"><small>&larr; Previous</small>${pv.title}</a>`:'')+(nx?`<a class="next" href="#${nx.id}"><small>Next &rarr;</small>${nx.title}</a>`:`<a class="next" href="#home"><small>Back to start</small>Overview</a>`);
+});
+
+/* router */
+function route(){
+ let id=(location.hash||'#home').slice(1); if(!PAGES.some(p=>p.id===id))id='home';
+ $$('.page').forEach(p=>p.classList.toggle('active',p.id==='p-'+id));
+ $$('#nav a').forEach(a=>{a.toggleAttribute('aria-current',false);if(a.dataset.id===id)a.setAttribute('aria-current','page')});
+ const cur=$('#nav a[aria-current]');if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+ window.scrollTo(0,0);
+ document.title=(id==='home'?'':PAGES.find(p=>p.id===id).title+' | ')+"Elsagate: A Gateway for Grooming";
+ if(id==='home')countUp();
+ if(id==='origins')animateBars();
+}
+window.addEventListener('hashchange',route);
+
+/* home: count-up + listen */
+function countUp(){
+ $$('[data-count]').forEach(el=>{
+  const end=+el.dataset.count,suf=el.dataset.suffix||'',reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fmt=v=>(end>=1000&&end!==2017?v.toLocaleString('en-US'):String(v))+suf;
+  if(reduce){el.textContent=fmt(end);return}
+  const t0=performance.now(),dur=1100;
+  (function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(end*e));if(k<1)requestAnimationFrame(f)})(t0);
+ });
+}
+const lb=$('#listenBtn');
+lb.addEventListener('click',()=>{
+ const msg=$('#listenMsg');
+ try{
+  const s=window.speechSynthesis;
+  if(!s||typeof SpeechSynthesisUtterance==='undefined'){msg.style.display='block';msg.textContent='Audio playback is not supported in this browser.';return}
+  if(s.speaking){s.cancel();lb.innerHTML='&#9654; Listen to the abstract';return}
+  const u=new SpeechSynthesisUtterance($('#abstractText').textContent);u.rate=.97;
+  u.onend=u.onerror=()=>{lb.innerHTML='&#9654; Listen to the abstract'};
+  lb.innerHTML='&#9632; Stop';s.speak(u);
+ }catch(e){msg.style.display='block';msg.textContent='Audio playback is blocked here. Try opening the page in its own tab.'}
+});
+window.addEventListener('hashchange',()=>{try{speechSynthesis.cancel();lb.innerHTML='&#9654; Listen to the abstract'}catch(e){}});
+
+/* origins: timeline */
+const TL=[
+ {y:'2005',s:'YouTube created',t:'The digital wild west',p:'YouTube launched, and for a few years it was basically the digital wild west. A website allowing anyone from anywhere to upload anything was bound to be a disaster. Most people just posted for themselves.',c:'Moore / essay context'},
+ {y:'Late 2000s',s:'"YouTubers" appear',t:'Views become income',p:'Creators began to receive monetary compensation according to the views they amassed, so they were incentivized to post more and more attention-grabbing videos. Moderation soon arrived and the platform became more organized, but where there is money to be made, some will exploit the system.',c:''},
+ {y:'2014',s:'Kids flood in',t:'Children become a prime audience',p:'The number of children on YouTube increased by 87 percent in 2014 alone (WIRED). Channels appeared posting videos starring popular children\'s characters.',c:'WIRED'},
+ {y:'2015',s:'YouTube Kids',t:'A "safer" app launches',p:'In February 2015 a more family-friendly alternative called YouTube Kids was launched, built with children in mind, with parental controls and more regulated content (WIRED). It didn\'t take long for malicious creators to find loopholes in the guidelines.',c:'WIRED'},
+ {y:'2017',s:'Elsagate + Adpocalypse',t:'The genre gets a name',p:'Around 2017 the genre began to be called "Elsagate." That year advertisers revolted in the "Adpocalypse," and YouTube began removing ads from channels in the genre (Breakey).',c:'Breakey'},
+ {y:'2021',s:'Still escalating',t:'Child-protection groups sound the alarm',p:'ChildHub, a child-protection network, published a piece asking how the Elsagate situation "escalates today" (Vajda), a sign the issue had not gone away.',c:'Vajda'},
+ {y:'2024',s:'Re-emergence',t:'Columnists say it is back',p:'Opinion writers continue to trace the history and re-emergence of Elsagate (Southwest Shadow, Jan. 2024). While legal action has been taken, there is still a lot of work to do.',c:'Southwest Shadow'}
+];
+(function(){
+ const tr=$('#tlTrack'),pn=$('#tlPanel');
+ tr.innerHTML=TL.map((e,i)=>`<button class="tl-dot" role="tab" aria-selected="${i===4}" data-i="${i}"><i></i><b>${e.y}</b><small>${e.s}</small></button>`).join('');
+ const show=i=>{const e=TL[i];$$('.tl-dot',tr).forEach((b,j)=>b.setAttribute('aria-selected',j===i));pn.innerHTML=`<span class="kicker" style="margin-bottom:8px">${e.y}</span><h3>${e.t}</h3><p>${e.p}</p>`};
+ tr.addEventListener('click',ev=>{const b=ev.target.closest('.tl-dot');if(b)show(+b.dataset.i)});
+ tr.addEventListener('keydown',ev=>{const cur=+($('.tl-dot[aria-selected=true]',tr).dataset.i);let n=cur;if(ev.key==='ArrowRight')n=Math.min(TL.length-1,cur+1);if(ev.key==='ArrowLeft')n=Math.max(0,cur-1);if(n!==cur){show(n);$$('.tl-dot',tr)[n].focus();ev.preventDefault()}});
+ show(4);
+})();
+function animateBars(){const bs=$$('#bars .bar');bs.forEach(b=>b.style.height='0');setTimeout(()=>bs.forEach(b=>b.style.height=b.dataset.h+'%'),80)}
+
+/* anatomy hotspots */
+const HOT=[
+ {t:'1. A familiar character',p:'The combination of a child\'s favorite character and an intriguing thumbnail leads them to press play on videos that may change their life. The character borrows trust the child already has. (This project uses a generic stand-in.)'},
+ {t:'2. A shocking thumbnail',p:'Thumbnails center on feet, pregnancy, poop, farts, blood, and criminal activity, even more extreme scenarios in the worst cases. Shock sparks fear and curiosity, which is why it was often included in thumbnails. The real image is withheld here.'},
+ {t:'3. A warning that no kid reads',p:'Nothing on the surface tells a two-year-old that something is wrong. Parents recognized what their kids were watching too late.'},
+ {t:'4. Starts normal, then turns',p:'Many videos begin completely normally and only later devolve into something horrifying. That leaves kids on edge, always wondering if something scary or violent may happen out of nowhere (Satherley). A reviewer who only skims the start sees nothing.'},
+ {t:'5. The algorithm keeps feeding',p:'Recommendation algorithms became saturated with these inappropriate thumbnails. Auto-play and "up next" strips carry a child from one video to the next, which is why the essay recommends turning them off for kids\' accounts.'}
+];
+(function(){
+ const info=$('#hotinfo');
+ const show=i=>{$$('.hot').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));info.innerHTML=`<h3>${HOT[i].t}</h3><p style="margin:0">${HOT[i].p}</p>`};
+ $$('.hot').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+ info.innerHTML='<h3>Tap a numbered dot</h3><p style="margin:0;color:var(--mute)">Each marker explains one trick that gets children to watch.</p>';
+})();
+
+/* impact flip cards */
+const FX=[
+ ['Depression &amp; anxiety','Research cited in the essay links early viewing to depression and anxiety.','Essay research'],
+ ['Hypersexual tendencies','Early exposure to sexual themes can warp a child\'s understanding of intimacy and lead to hypersexual tendencies.','Essay research'],
+ ['Desensitization to violence','Repeated exposure to gory or graphic content can numb kids to violence or spark curiosity about it, leading them to seek ever more extreme videos. The essay argues this normalization can even push kids to act out what they see.','Satherley / essay'],
+ ['Grooming vulnerability','If sexual behavior is normalized in a child\'s young mind, it is much easier for an adult with malicious intent to coerce them.','ACOP (as cited in the essay)'],
+ ['Seeds of misogyny','Women were often the targets of the brutality shown, planting the seeds of misogyny from a very young age.','Essay analysis'],
+ ['Always on edge','Because videos can turn without warning, kids are left wondering if something scary may happen out of nowhere in their own lives.','Satherley']
+];
+$('#flips').innerHTML=FX.map((f,i)=>`<button class="flip" aria-pressed="false" aria-label="${f[0].replace(/&amp;/g,'and')}, tap to read"><div class="flip-in"><div class="face front"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><h3>${f[0]}</h3><small>Tap to flip &rarr;</small></div><div class="face back"><p style="margin:0">${f[1]}</p><em>Source: ${f[2]}</em></div></div></button>`).join('');
+$('#flips').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+
+/* moderation calc */
+(function(){
+ const sh=$('#shift'),pc=$('#pct');
+ const upd=()=>{
+  const s=+sh.value,p=+pc.value;
+  $('#shiftO').textContent=s+' hours';$('#pctO').textContent=p+'%';
+  const need=Math.round(30000*24/s*(p/100));
+  $('#need').textContent=need.toLocaleString('en-US');
+  $('#seen').style.width=p+'%';
+  $('#seenTxt').textContent=p===100?'Whole videos watched: nothing slips by unseen.':p>=50?`Only ${p}% of each video is watched. ${100-p}% could hide anything.`:`Only ${p}% of each video is watched. Content that turns later is simply missed.`;
+ };
+ sh.addEventListener('input',upd);pc.addEventListener('input',upd);upd();
+})();
+
+/* money loop */
+(function(){
+ const lp=$('#loop'),b=$('#swBefore'),a=$('#swAfter');
+ const set=off=>{lp.classList.toggle('off',off);b.setAttribute('aria-pressed',!off);a.setAttribute('aria-pressed',off);
+  $('#n3s').textContent=off?'removed from the genre':'flows to the channel';
+  $('#n4s').textContent=off?'incentive shrinks':'more channels join in';
+  $('#loopTxt').textContent=off?'With demonetization the loop breaks. But innocent creators who got swept up lost income too.':'Views become revenue, and revenue pays for more of the same.'};
+ b.addEventListener('click',()=>set(false));a.addEventListener('click',()=>set(true));
+})();
+
+/* predation pipeline */
+const PIPE=[
+ ['Normalized exposure','Sexual content shown to very young kids becomes normal to them, which makes later coercion easier.','Recommendation: human review of every kids\' video before it reaches children.'],
+ ['Kids imitate & post','Children copy what they see. They post harmless videos with action figures or dolls, or recreate what they watched, unaware they\'re now a target.','Recommendation: under-18s shouldn\'t be allowed to post videos at all (the essay\'s stronger proposal).'],
+ ['Comments & signals','Strangers flood comments asking for face reveals or dances. Strings of letters and numbers quietly flag a child, a video, or a playlist as usable for sexual content involving minors.','Recommendation: disable comments, live chat and DMs on videos featuring or aimed at children; auto-ban accounts using known code words or building creepy playlists.'],
+ ['Move off-site','Predators try to lead the child to a messaging platform away from the app, where there is no moderation at all.','Recommendation: shutting down direct messaging removes the bridge to other apps.']
+];
+(function(){
+ const pe=$('#pipe'),si=$('#stepInfo');
+ pe.innerHTML=PIPE.map((s,i)=>`<button class="step ${i>=2?'after':''} ${i===2?'brk':''}" data-i="${i}" aria-pressed="${i===0}"><small>STEP ${i+1}</small><b>${s[0]}</b></button>`).join('');
+ const show=i=>{$$('.step',pe).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));si.innerHTML=`<h3 style="font-size:1.2rem">${PIPE[i][0]}</h3><p>${PIPE[i][1]}</p><p style="margin:0;color:var(--teal);font-weight:600">${PIPE[i][2]}</p>`};
+ pe.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show(+b.dataset.i)});
+ show(0);
+ $('#cutBtn').addEventListener('click',()=>{
+  const on=pe.classList.toggle('cut');$('#cutBtn').setAttribute('aria-pressed',on);
+  $('#cutBtn').textContent=on?'Turn comments back on':'Turn off comments, live chat & DMs on kids\' videos';
+  $('#cutTxt').textContent=on?'Steps 3 and 4 are cut off. The essay calls this "a massive gateway for grooming" closed.':'See the "Comments & chat" recommendation on the solutions page.';
+ });
+})();
+
+/* solutions */
+const REC=[
+ {k:'Platforms',h:'Rethink review, recommendations, and payouts',b:['Invest in large teams of trained human moderators dedicated strictly to kids\' platforms.','No video reaches YouTube Kids, much less earns money, until a real person has watched the whole thing from start to finish.','Shut off auto-play and algorithm-driven recommendations on kids\' accounts.','Offer hand-picked, pre-approved playlists vetted by child development experts.'],push:'Hiring thousands of reviewers will cut into profits and slow how fast creators can post. Tech giants will likely push back.',why:'Child safety has to matter more than money. AI alone can\'t catch content hidden behind bright cartoon characters.'},
+ {k:'Comments & chat',h:'Shut down the spaces predators use',b:['Automatically disable comments, live chats, and direct messages on any video featuring a child or aimed at a young audience.','Argues that under-18s should not be allowed to post videos at all.','Filters should permanently ban accounts using known predator code words or building creepy playlists of children\'s videos.'],push:'Creators may lose the ability to build a fanbase, and legitimate family channels will be frustrated by the extra restrictions.',why:'Removing strangers\' ability to message or comment on kids\' videos closes a massive gateway for grooming. The essay calls it a worthwhile trade-off.'},
+ {k:'Parents & schools',h:'Be more than a digital babysitter',b:['Co-view with children under six, so odd thumbnails, themes, or sudden violence get spotted early.','Lock devices to specific trusted channels or established children\'s networks with strict editorial standards, instead of trusting filters that are easy to bypass.','Create judgment-free spaces to talk with older kids and teens who grew up on this content.','Schools and community centers should offer practical workshops on algorithms and digital boundaries.'],push:'Parents struggle to find the time and technical know-how to keep up with ever-changing apps.',why:'Simple, practical workshops lower the barrier, and shame-free talks stop kids from feeling alienated or seeking out even more extreme content.'},
+ {k:'Lawmakers',h:'Force platforms to do the right thing',b:['Require tech companies to submit their kids\' algorithms to outside safety audits.','Levy heavy fines whenever violent or sexually suggestive content slips onto youth apps.','Fund ongoing research on how algorithm-driven media affects developing brains so laws keep up.'],push:'Tech lobbyists will argue the rules are too expensive or technically impossible to enforce.',why:'Without real penalties for serving harmful content to young viewers, nothing changes. Legal responsibility protects both young viewers and honest creators.'}
+];
+(function(){
+ const tb=$('#tabs'),pn=$('#recPanel');
+ tb.innerHTML=REC.map((r,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${i+1}. ${r.k}</button>`).join('');
+ const show=i=>{const r=REC[i];$$('button',tb).forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  pn.innerHTML=`<h3>${r.h}</h3><ul>${r.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="vs"><div class="push"><b>Expected pushback</b>${r.push}</div><div class="why"><b>Why it's still worth it</b>${r.why}</div></div>`};
+ tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
+})();
+
+/* works cited */
+const SRC=[
+ ['American College of Pediatricians. "The Impact of Pornography on Children." <i>American College of Pediatricians</i>, 22 Feb. 2025,','https://acpeds.org/the-impact-of-pornography-on-children/','Accessed 25 Oct. 2026.',['impact','predators']],
+ ['Breakey, Julia. "YouTube Finally Addresses Elsagate Child Videos, Adpocalypse - Memeburn." <i>Memeburn</i>, 5 Dec. 2017,','https://memeburn.com/2017/12/youtube-elsagate-adpocalypse/','Accessed 15 Nov. 2026.',['origins','money']],
+ ['Moore, Zioni. "Elsagate\'s Generation." <i>The Chant</i>, 2017,','https://nchschant.com/23942/long-range-investigative-journalism/elsagates-generation/','Accessed 25 Oct. 2026.',['anatomy','impact','predators']],
+ ['Satherley, Dan. "Elsagate: The Disturbing YouTube Trend That Might Be Terrifying Your Children." <i>Stuff</i>, 24 Nov. 2017,','https://www.stuff.co.nz/culture/350619387/elsagate-the-disturbing-youtube-trend-that-might-be-terrifying-your-children','Accessed 25 Oct. 2026.',['anatomy','impact','moderation']],
+ ['Southwest Shadow. "The History and Remergence of Elsagate." <i>Southwest Shadow</i>, Jan. 2024, p. Opinion Columnists,','https://southwestshadow.com/opinion/the-history-and-remergence-of-elsagate/','Accessed 25 Oct. 2026.',['origins','money']],
+ ['"The McDonald College | Elsagate: The Disturbing Phenomenon Targeting Children on YouTube." <i>The McDonald College</i>,','https://www.mcdonald.nsw.edu.au/news-and-events/news/2023/elsagate-the-disturbing-phenomenon-targeting-children-on-youtube/','Accessed 25 Oct. 2026.',['home','moderation']],
+ ['Vajda, Viktória. "The Elsagate Situation-What Is It and How It Escalates Today? | ChildHub - Child Protection Hub." <i>Childhub.Org</i>, 6 Sept. 2021,','https://childhub.org/en/child-protection-news/elsagate-situation-what-it-and-how-it-escalates-today','Accessed 25 Oct. 2026.',['origins','predators']],
+ ['Wikipedia Contributors. "Elsagate." <i>Wikipedia</i>, Wikimedia Foundation, 13 Apr. 2019,','https://en.wikipedia.org/wiki/Elsagate','Accessed 25 Oct. 2026.',['anatomy']],
+ ['WIRED Staff. "Google Launches \'YouTube Kids,\' a New Family-Friendly App." <i>Wired</i>, WIRED, 23 Feb. 2015,','https://www.wired.com/2015/02/youtube-kids/','Accessed 15 Nov. 2026.',['home','origins']]
+];
+$('#srcList').innerHTML=SRC.map(s=>`<div class="card src"><p>${s[0]} <a href="${s[1]}" target="_blank" rel="noopener">${s[1]}</a>. ${s[2]}</p><div class="used">${s[3].map(id=>`<a href="#${id}">${PAGES.find(p=>p.id===id).nav}</a>`).join('')}</div></div>`).join('');
+
+route();
+</script>
+</body>
+</html>
